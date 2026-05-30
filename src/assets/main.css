@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@config "../../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-zinc-50 text-black font-inter antialiased;
+  }
+}
+
+@utility neo-brutal {
+  @apply border-4 border-black shadow-brutal transition-all duration-200 active:translate-x-1 active:translate-y-1 active:shadow-none;
+}
+
+@utility heading-tech {
+  @apply font-black tracking-tighter uppercase;
+}
