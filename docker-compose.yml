@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: autofinance
+      POSTGRES_PASSWORD: autofinance
+      POSTGRES_DB: autofinance
+    # Porta não é publicada no host de propósito: a API já acessa o banco pela rede
+    # interna do Docker (db:5432), então isso evita conflitos com um Postgres local
+    # ou com outros projetos. Se precisar conectar um cliente (ex: DBeaver/pgAdmin)
+    # direto no seu computador, descomente e ajuste a porta do host se necessário:
+    # ports:
+    #   - '5433:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U autofinance -d autofinance']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://autofinance:autofinance@db:5432/autofinance?schema=public
+      PORT: 8080
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      UPLOAD_DIR: uploads
+      WHATSAPP_NUMBERS: ${WHATSAPP_NUMBERS:-5511999999999}
+    ports:
+      - '8080:8080'
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  db_data:
+  uploads_data:

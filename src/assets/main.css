@@ -3,15 +3,47 @@
 @config "../../tailwind.config.js";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-zinc-50 text-black font-inter antialiased;
   }
+
+  ::selection {
+    @apply bg-brand-red/20 text-zinc-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-red/50 ring-offset-2 ring-offset-white;
+  }
+
+  /* Thin, unobtrusive scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #d4d4d8;
+    border-radius: 9999px;
+    border: 2px solid #fafafa;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #a1a1aa;
+  }
 }
 
-@utility neo-brutal {
-  @apply border-4 border-black shadow-brutal transition-all duration-200 active:translate-x-1 active:translate-y-1 active:shadow-none;
-}
-
-@utility heading-tech {
-  @apply font-black tracking-tighter uppercase;
+@layer utilities {
+  /* Hide scrollbar for horizontally-scrollable chip rows while keeping scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }

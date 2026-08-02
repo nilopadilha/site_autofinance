@@ -1,28 +1,24 @@
 <script setup lang="ts">
 import VehicleCard from './VehicleCard.vue';
+import type { Vehicle } from '../services/api';
 
 defineProps<{
-  vehicles: any[]
+  vehicles: Vehicle[]
 }>();
 
-defineEmits(['select']);
+defineEmits<{
+  select: [vehicle: Vehicle];
+}>();
 </script>
 
 <template>
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
     <div 
-      v-for="(vehicle, index) in vehicles" 
+      v-for="vehicle in vehicles" 
       :key="vehicle.id"
-      :class="[
-        'md:col-span-6 lg:col-span-4',
-        index === 0 ? 'lg:col-span-8 lg:row-span-2' : '',
-        index === 3 ? 'lg:col-span-6' : '',
-        index === 4 ? 'lg:col-span-6' : ''
-      ]"
     >
       <VehicleCard 
         :vehicle="vehicle" 
-        :is-large="index === 0"
         @click="$emit('select', vehicle)"
       />
     </div>

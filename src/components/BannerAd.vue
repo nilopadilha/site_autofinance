@@ -18,50 +18,39 @@ withDefaults(defineProps<BannerProps>(), {
   <div class="max-w-7xl mx-auto px-4 py-8">
     <div 
       :class="[
-        'relative overflow-hidden group cursor-pointer transition-all duration-500 hover:shadow-2xl border-4 border-black',
+        'relative overflow-hidden group cursor-pointer transition-all duration-300 rounded-2xl shadow-soft hover:shadow-soft-hover',
         bgColor
       ]"
     >
-      <!-- Background Decorative Elements -->
-      <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-red skew-x-[-15deg] translate-x-32 z-0 opacity-90"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-0"></div>
       
-      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between min-h-[180px] px-8 py-6 gap-8">
-        <div class="flex-1 space-y-4">
-          <div class="inline-block bg-white text-black text-[10px] font-black uppercase px-2 py-0.5 mb-2">
-            Oferta Exclusiva
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between min-h-[220px] px-5 sm:px-8 py-8 gap-6 sm:gap-8 text-center md:text-left">
+        <div class="flex-1 space-y-3 z-10">
+          <div class="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full mb-1">
+            Oferta Especial
           </div>
-          <h2 class="text-4xl md:text-5xl font-black text-white leading-none uppercase italic tracking-tighter">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight">
             {{ title }}
           </h2>
-          <p class="text-zinc-300 text-sm font-medium uppercase tracking-widest">
+          <p class="text-zinc-200 text-sm max-w-md">
             {{ subtitle }}
           </p>
+          <div class="pt-4">
+            <button class="bg-white text-zinc-900 px-6 py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 mx-auto md:mx-0 hover:bg-zinc-100 hover:gap-3 transition-all">
+              {{ cta }}
+              <ChevronRight :size="18" />
+            </button>
+          </div>
         </div>
 
-        <div class="relative flex-1 flex justify-center items-center">
+        <div class="relative flex-1 flex justify-end items-center right-0 md:absolute md:right-8 lg:right-16 h-full opacity-90 group-hover:scale-105 transition-transform duration-500">
           <img 
             :src="image" 
             alt="Promo" 
-            class="h-40 object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform duration-700"
+            class="h-48 md:h-56 object-contain drop-shadow-xl"
           />
         </div>
-
-        <div class="flex-shrink-0">
-          <button class="bg-white text-black px-8 py-4 font-black uppercase flex items-center gap-3 hover:bg-black hover:text-white transition-all border-2 border-white">
-            {{ cta }}
-            <ChevronRight :size="20" />
-          </button>
-        </div>
       </div>
-
-      <!-- Animated Border Bottom -->
-      <div class="absolute bottom-0 left-0 h-1.5 bg-white w-0 group-hover:w-full transition-all duration-700"></div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.italic {
-  font-style: italic;
-}
-</style>

@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { 
-  Car, 
-  Bike, 
-  Zap, 
-  Trophy, 
-  Gem, 
-  History, 
-  Compass, 
+import {
+  Car,
+  Bike,
+  Zap,
+  Trophy,
+  Gem,
+  History,
+  Compass,
   LayoutGrid
 } from 'lucide-vue-next';
+
+const selected = defineModel<string | null>({ default: null });
 
 const categories = [
   { name: 'SUV', icon: Compass },
@@ -20,20 +22,33 @@ const categories = [
   { name: 'Híbridos', icon: Zap },
   { name: 'Antigos', icon: History },
 ];
+
+const toggle = (name: string) => {
+  selected.value = selected.value === name ? null : name;
+};
 </script>
 
 <template>
   <div class="max-w-7xl mx-auto px-4">
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-      <button 
-        v-for="cat in categories" 
+      <button
+        v-for="cat in categories"
         :key="cat.name"
-        class="flex flex-col items-center justify-center gap-4 p-8 bg-white border border-zinc-200 group transition-all duration-300 hover:border-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1"
+        @click="toggle(cat.name)"
+        :aria-pressed="selected === cat.name"
+        :class="[
+          'flex flex-col items-center justify-center gap-3 py-6 px-4 rounded-xl border shadow-sm hover:shadow-soft-hover hover:-translate-y-1 transition-all duration-300 group',
+          selected === cat.name
+            ? 'bg-brand-red border-brand-red text-white'
+            : 'bg-white border-zinc-100 hover:border-brand-red/30'
+        ]"
       >
-        <div class="w-12 h-12 flex items-center justify-center bg-zinc-50 rounded-full group-hover:bg-brand-red group-hover:text-white transition-colors duration-300">
-          <component :is="cat.icon" :size="24" stroke-width="2.5" />
+        <div :class="['mb-2 transition-transform duration-300 group-hover:scale-110', selected === cat.name ? 'text-white' : 'text-brand-red']">
+          <component :is="cat.icon" :size="32" stroke-width="1.5" />
         </div>
-        <span class="font-black uppercase text-[10px] tracking-[0.2em] text-zinc-400 group-hover:text-black transition-colors">{{ cat.name }}</span>
+        <span :class="['font-medium text-sm transition-colors', selected === cat.name ? 'text-white' : 'text-zinc-700 group-hover:text-brand-red']">
+          {{ cat.name }}
+        </span>
       </button>
     </div>
   </div>
